@@ -25,6 +25,7 @@ AutoBind.CONSUMERS = {
   ["cp_mqtt_fan.c4z"] = 5002,
   ["cp_mqtt_thermostat.c4z"] = 5002,
   ["cp_mqtt_general_webview.c4z"] = 5002,
+  ["cp_mqtt_irrigation.c4z"] = 5002,
 }
 
 --- Device IDs running a driver file, lowest first.

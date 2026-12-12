@@ -23,7 +23,7 @@ is added first.
 
 ## Driver Suite
 
-The MQTT driver suite consists of seven drivers:
+The MQTT driver suite consists of eight drivers:
 
 | Driver                     | Direction     | Purpose                                                                                                 |
 | -------------------------- | ------------- | ------------------------------------------------------------------------------------------------------- |
@@ -34,6 +34,7 @@ The MQTT driver suite consists of seven drivers:
 | **MQTT Fan**               | Bidirectional | One MQTT fan as a native Control4 fan (on/off, speeds, preset, reverse)                                 |
 | **MQTT Thermostat**        | Bidirectional | One MQTT thermostat as a native Control4 thermostat (temperature, setpoints, modes, fan, humidity)      |
 | **MQTT General w Webview** | Inbound       | MQTT values (air-quality sensors, ...) as a WebView button in Comfort, on touch screens and in the apps |
+| **MQTT Irrigation**        | Outbound      | A Tasmota relay board as an irrigation controller (zones, programs, weather adjustment)                 |
 
 **Typical Setup:**
 
@@ -47,6 +48,8 @@ The MQTT driver suite consists of seven drivers:
    sensors
 1. Add **MQTT General w Webview** to show an MQTT device's values as a WebView
    button in Comfort, on touch screens and in the mobile apps
+1. Add one **MQTT Irrigation** per Tasmota relay board that switches irrigation
+   valves
 
 # <span style="color:#660066">Index</span>
 
@@ -102,8 +105,8 @@ The MQTT driver suite consists of seven drivers:
 
 1. [Install](<(https://www.control4.com/help/c4/software/cpro/dealer-composer-help/content/composerpro_userguide/adding_drivers_manually.htm)>)
    the `cp_mqtt_broker.c4z`, `cp_mqtt_general.c4z`, `cp_mqtt_light.c4z`,
-   `cp_mqtt_shutter.c4z`, `cp_mqtt_fan.c4z`, `cp_mqtt_thermostat.c4z` and
-   `cp_mqtt_general_webview.c4z` drivers.
+   `cp_mqtt_shutter.c4z`, `cp_mqtt_fan.c4z`, `cp_mqtt_thermostat.c4z`,
+   `cp_mqtt_general_webview.c4z` and `cp_mqtt_irrigation.c4z` drivers.
 
 1. In Composer's "Search" tab, search for "MQTT Broker" and add the driver to
    your project.
@@ -504,6 +507,19 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
 ### Removed
 - Removed
 -->
+
+## v2026121200 - 2026-12-12
+
+### Added
+
+- MQTT Irrigation: a new driver that turns a Tasmota relay board (Sonoff 4CH and
+  the like) into an irrigation controller for 24VAC valves. Zones started and
+  stopped by the driver, four programs with start times, days and a zone
+  sequence (cycle and soak), rain delay, and run times adjusted to the
+  Open-Meteo forecast (FAO-56 ET0, rain and freeze skips). Tasmota PulseTime is
+  kept at Max Run Minutes as a last-resort cap and PowerOnState 0, so a valve
+  closes by itself if Control4 goes silent. Programming commands, events and
+  variables for zones and programs.
 
 ## v2026112600 - 2026-11-26
 
