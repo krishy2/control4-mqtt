@@ -18,19 +18,6 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
 - Removed
 -->
 
-## v2026121200 - 2026-12-12
-
-### Added
-
-- MQTT Irrigation: a new driver that turns a Tasmota relay board (Sonoff 4CH and
-  the like) into an irrigation controller for 24VAC valves. Zones started and
-  stopped by the driver, four programs with start times, days and a zone
-  sequence (cycle and soak), rain delay, and run times adjusted to the
-  Open-Meteo forecast (FAO-56 ET0, rain and freeze skips). Tasmota PulseTime is
-  kept at Max Run Minutes as a last-resort cap and PowerOnState 0, so a valve
-  closes by itself if Control4 goes silent. Programming commands, events and
-  variables for zones and programs.
-
 ## v2026112600 - 2026-11-26
 
 ### Added
